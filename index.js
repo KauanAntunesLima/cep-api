@@ -1,0 +1,23 @@
+'use strict'
+
+
+async function pesquisarCep (cep) {
+    const url =  `https://viacep.com.br/ws/${cep}/json/`
+    const response = await fetch(url)
+    const data = await response.json()
+    console.log(data)
+    return data
+    
+}
+
+
+async function prencherCampos ({target}) {
+    const infoCep = await pesquisarCep(target.value)
+    document.getElementById('endereco').value = infoCep.logradouro
+    document.getElementById('bairro').value = infoCep.bairro
+    document.getElementById('cidade').value = infoCep.localidade
+    document.getElementById('estado').value = infoCep.estado
+
+}
+document.getElementById('cep')
+         .addEventListener('focusout', prencherCampos)
